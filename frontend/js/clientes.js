@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let clientes = [];
 let clientesFiltrados = [];
@@ -80,6 +80,7 @@ const mostrarUsuario = (usuario) => {
             usuario.nombre || usuario.nombreCompleto || 'MC'
         );
     }
+    MCUI.encabezado(usuario);
 };
 
 const limpiarTexto = (valor) => {
@@ -167,7 +168,7 @@ const crearFilaCliente = (cliente) => {
         <tr>
             <td>
                 <div class="client-identity">
-                    <div class="client-avatar">${obtenerIniciales(cliente.nombre)}</div>
+                    <div class="client-avatar">${MCUI.avatarHTML(cliente.fotoUrl, obtenerIniciales(cliente.nombre))}</div>
                     <div>
                         <span class="client-name">${valorSeguro(cliente.nombre)}</span>
                         <span class="client-code">${valorSeguro(cliente.codigo)}</span>

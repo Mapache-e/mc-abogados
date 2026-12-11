@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let audienciaActual = null;
 
@@ -56,6 +56,7 @@ const mostrarUsuario = usuario => {
     document.getElementById('userName').textContent = nombre;
     document.getElementById('userRole').textContent = usuario.rol || 'USUARIO';
     document.getElementById('userAvatar').textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const obtenerFecha = fecha => {

@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let practicanteActual = null;
 
@@ -56,6 +56,7 @@ const mostrarUsuario = usuario => {
     document.getElementById('userName').textContent = nombre;
     document.getElementById('userRole').textContent = usuario.rol || 'USUARIO';
     document.getElementById('userAvatar').textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const obtenerFecha = fecha => {
@@ -106,13 +107,7 @@ const mostrarPerfil = practicante => {
 
     const avatar = document.getElementById('profileAvatar');
 
-    if (practicante.fotoUrl) {
-        avatar.innerHTML = `
-            <img src="${practicante.fotoUrl}" alt="${practicante.nombre}" onerror="this.style.display='none'; this.parentElement.textContent='${obtenerIniciales(practicante.nombre)}';">
-        `;
-    } else {
-        avatar.textContent = obtenerIniciales(practicante.nombre);
-    }
+    MCUI.avatar(avatar, practicante.fotoUrl, obtenerIniciales(practicante.nombre));
 
     const estado = document.getElementById('profileStatus');
 

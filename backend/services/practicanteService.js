@@ -240,7 +240,41 @@ const obtenerDetalleCompletoPracticante = async idPracticante => {
     };
 };
 
+const obtenerMaterias = async () => (await pool.query(
+    'SELECT id_materia, nombre FROM mc_abogados.materias ORDER BY nombre'
+)).rows;
+
+const guardarPracticante = async (id, datos) => {
+    const db = await pool.connect();
+    try {
+        await db.query('BEGIN');
+        const valores = [datos.nombre.trim(), datos.materiaId || null, datos.correo.trim(),
+            datos.telefono || null, datos.activo !== false, datos.numeroDocumento || null,
+            datos.direccion || null, datos.fotoUrl || null];
+        const resultado = id == null ? await db.query(`
+            INSERT INTO mc_abogados.personas
+                (nombre_completo, rol, materia_id, correo, telefono, activo, numero_documento, direccion, foto_url)
+            VALUES ($1, 'Practicante', $2, $3, $4, $5, $6, $7, $8)
+            RETURNING id_persona`, valores) : await db.query(`
+            UPDATE mc_abogados.personas SET nombre_completo=$1, materia_id=$2, correo=$3,
+                telefono=$4, activo=$5, numero_documento=$6, direccion=$7, foto_url=$8
+            WHERE id_persona=$9 AND rol='Practicante' RETURNING id_persona`, [...valores, id]);
+        const persona = resultado.rows[0];
+        if (!persona) { await db.query('ROLLBACK'); return null; }
+        await db.query(`INSERT INTO mc_abogados.practicantes_perfil (persona_id)
+            VALUES ($1) ON CONFLICT (persona_id) DO NOTHING`, [persona.id_persona]);
+        await db.query('COMMIT');
+        return persona;
+    } catch (err) { await db.query('ROLLBACK'); throw err; }
+    finally { db.release(); }
+};
+const crearPracticante = datos => guardarPracticante(null, datos);
+const actualizarPracticante = (id, datos) => guardarPracticante(id, datos);
+
 module.exports = {
+    obtenerMaterias,
+    crearPracticante,
+    actualizarPracticante,
     obtenerPracticantes,
     obtenerPracticantePorId,
     obtenerExpedientesPracticante,

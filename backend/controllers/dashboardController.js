@@ -47,17 +47,32 @@ const obtenerDashboardAdministrador = async (req, res) => {
     }
 };
 
+const MESES_CORTOS = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+
+// PostgreSQL puede entregar DATE como texto 'YYYY-MM-DD' o como objeto Date.
+// Se extraen día y mes sin pasar por zonas horarias para evitar desfases.
+function partesFecha(fecha) {
+    if (fecha instanceof Date && !Number.isNaN(fecha.getTime())) {
+        return { dia: fecha.getDate(), mes: fecha.getMonth() };
+    }
+
+    const coincidencia = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(fecha ?? ''));
+
+    if (!coincidencia) {
+        return null;
+    }
+
+    return { dia: Number(coincidencia[3]), mes: Number(coincidencia[2]) - 1 };
+}
+
 function obtenerDia(fecha) {
-    return new Date(`${fecha}T00:00:00`).getDate();
+    const partes = partesFecha(fecha);
+    return partes ? partes.dia : '--';
 }
 
 function obtenerMes(fecha) {
-    return new Date(`${fecha}T00:00:00`)
-        .toLocaleDateString('es-PE', {
-            month: 'short'
-        })
-        .replace('.', '')
-        .toUpperCase();
+    const partes = partesFecha(fecha);
+    return partes ? MESES_CORTOS[partes.mes] : '---';
 }
 
 function formatearHora(hora) {

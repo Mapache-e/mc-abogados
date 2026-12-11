@@ -425,45 +425,58 @@ button {
     color: var(--red);
 }
 
-.settings-layout {
-    display: grid;
-    grid-template-columns: 230px minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
-}
-
+/* ===== Pestañas horizontales ===== */
 .settings-menu {
     display: flex;
-    flex-direction: column;
-    padding: 8px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--white);
+    gap: 6px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
 }
 
 .settings-tab {
-    min-height: 43px;
-    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    min-height: 46px;
+    margin-bottom: -1px;
+    padding: 0 18px;
     border: 0;
-    border-radius: 5px;
+    border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--text-soft);
     font-size: 13px;
-    text-align: left;
     cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.settings-tab svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .settings-tab:hover {
-    background: #faf7f2;
     color: var(--navy);
 }
 
 .settings-tab.active {
-    background: #f3eee6;
+    border-bottom-color: var(--gold);
     color: var(--navy);
     font-weight: 600;
 }
 
+.settings-tab:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+
+/* ===== Paneles ===== */
 .settings-panels {
     min-width: 0;
 }
@@ -480,27 +493,43 @@ button {
     display: block;
 }
 
-.panel-header {
-    padding: 18px 21px;
-    border-bottom: 1px solid var(--border);
+.settings-form {
+    padding: 0;
 }
 
-.panel-header h3 {
-    margin-top: 3px;
+/* ===== Secciones: título y descripción a la izquierda, campos a la derecha ===== */
+.settings-section {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 32px;
+    padding: 26px 28px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.section-intro h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     color: var(--navy);
     font-family: var(--font-title);
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 600;
+    line-height: 1.15;
 }
 
-.settings-form {
-    padding: 22px;
+.section-intro p {
+    margin-top: 6px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.55;
 }
 
+.section-fields,
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+    align-content: start;
 }
 
 .form-group {
@@ -513,7 +542,8 @@ button {
     grid-column: 1 / -1;
 }
 
-.form-group label {
+.form-group label,
+.profile-photo label {
     margin-bottom: 7px;
     color: var(--navy);
     font-size: 12px;
@@ -541,15 +571,21 @@ button {
     box-shadow: 0 0 0 2px rgba(176, 138, 85, 0.08);
 }
 
+.form-group small {
+    margin-top: 6px;
+}
+
+/* ===== Barra de acciones ===== */
 .form-actions {
     display: flex;
     justify-content: flex-end;
-    margin-top: 22px;
+    padding: 16px 28px;
+    background: #fbfaf7;
 }
 
 .primary-button {
     min-height: 40px;
-    padding: 0 16px;
+    padding: 0 18px;
     border: 0;
     border-radius: 5px;
     background: var(--navy);
@@ -563,35 +599,116 @@ button {
     background: #102a4e;
 }
 
-.profile-preview {
+/* ===== Perfil: tarjeta lateral + secciones ===== */
+.profile-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.profile-card {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
-    padding: 15px;
-    border: 1px solid var(--border-light);
-    border-radius: 7px;
+    padding: 30px 24px;
+    border-right: 1px solid var(--border-light);
     background: #fbfaf7;
+    text-align: center;
 }
 
-.profile-preview strong {
-    display: block;
+.profile-avatar {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 1px var(--border);
+    font-family: var(--font-title);
+    font-size: 36px;
+}
+
+.profile-card strong {
     color: var(--navy);
-    font-size: 14px;
+    font-size: 15px;
+    line-height: 1.35;
 }
 
-.profile-preview span {
+.profile-role {
+    margin-top: 6px;
+    padding: 2px 10px;
+    border-radius: 4px;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.profile-photo {
+    width: 100%;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-light);
+    text-align: left;
+}
+
+.profile-photo label {
     display: block;
-    margin-top: 3px;
-    color: var(--text-soft);
+}
+
+.profile-photo .mc-photo-preview {
+    display: none;
+}
+
+.profile-photo .mc-photo-buttons {
+    flex-basis: 100%;
+    min-width: 0;
+}
+
+.profile-photo .mc-photo-buttons input[type=file] {
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--white);
+    font-size: 12px;
+}
+
+.profile-sections {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.profile-sections .settings-section {
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.profile-sections .settings-section:last-of-type {
+    border-bottom: 0;
+}
+
+/* ===== Materias ===== */
+.matters-intro {
+    align-items: center;
+}
+
+.count-badge {
+    padding: 2px 9px;
+    border-radius: 20px;
+    background: #f3eee6;
+    color: var(--gold);
+    font-family: var(--font-body);
     font-size: 11px;
+    font-weight: 700;
 }
 
 .matter-form {
     display: flex;
     gap: 8px;
-    padding: 18px 21px;
-    border-bottom: 1px solid var(--border);
+    padding: 0;
+    border: 0;
 }
 
 .matter-form input {
@@ -600,8 +717,10 @@ button {
 }
 
 .matters-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 24px 28px 28px;
 }
 
 .matter-item {
@@ -609,12 +728,17 @@ button {
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 10px;
-    padding: 14px 21px;
-    border-bottom: 1px solid var(--border-light);
+    padding: 12px 14px 12px 16px;
+    border: 1px solid var(--border-light);
+    border-left: 3px solid var(--gold-light);
+    border-radius: 6px;
+    background: #fdfcf9;
 }
 
-.matter-item:last-child {
-    border-bottom: 0;
+.matter-item:hover {
+    border-color: var(--border);
+    border-left-color: var(--gold);
+    background: var(--white);
 }
 
 .matter-name {
@@ -630,7 +754,7 @@ button {
 
 .matter-actions button {
     min-height: 29px;
-    padding: 0 9px;
+    padding: 0 10px;
     border: 1px solid var(--border);
     border-radius: 4px;
     background: var(--white);
@@ -708,18 +832,22 @@ button {
         padding: 27px 22px 40px;
     }
 
-    .settings-layout {
+    .settings-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .profile-layout {
         grid-template-columns: 1fr;
     }
 
-    .settings-menu {
-        flex-direction: row;
-        overflow-x: auto;
+    .profile-card {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-light);
     }
 
-    .settings-tab {
-        flex-shrink: 0;
-        min-width: 130px;
+    .matters-list {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -760,7 +888,8 @@ button {
         font-size: 32px;
     }
 
-    .form-grid {
+    .form-grid,
+    .section-fields {
         grid-template-columns: 1fr;
     }
 
@@ -768,12 +897,21 @@ button {
         grid-column: auto;
     }
 
-    .matter-form {
-        flex-direction: column;
+    .settings-section {
+        padding: 22px 18px;
     }
 
     .form-actions {
         justify-content: stretch;
+        padding: 14px 18px;
+    }
+
+    .matters-list {
+        padding: 18px;
+    }
+
+    .matter-form {
+        flex-direction: column;
     }
 
     .primary-button {

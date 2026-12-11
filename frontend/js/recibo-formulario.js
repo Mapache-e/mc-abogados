@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let movimientoActual = null;
 
@@ -59,6 +59,7 @@ const mostrarUsuario = usuario => {
 
     document.getElementById('userAvatar').textContent =
         obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const formatearMoneda = valor => {

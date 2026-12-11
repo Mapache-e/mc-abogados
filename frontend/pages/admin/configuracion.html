@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configuración | M&C Abogados</title>
     <link rel="stylesheet" href="../../css/configuracion.css">
+    <link rel="stylesheet" href="../../css/mejoras-finales.css">
 </head>
 <body>
     <div class="app-layout">
@@ -98,8 +99,8 @@
                     <div class="user-profile">
                         <div class="user-information">
                             <strong>
-                                <span class="professional-title">Dra.</span>
-                                <span id="userName">María Torres</span>
+                                <span class="professional-title" hidden></span>
+                                <span id="userName">Usuario</span>
                             </strong>
                             <span id="userRole">ADMINISTRADOR</span>
                         </div>
@@ -118,29 +119,44 @@
 
                 <div class="message hidden" id="message"></div>
 
-                <div class="settings-layout">
-                    <nav class="settings-menu">
-                        <button class="settings-tab active" data-tab="study">Estudio jurídico</button>
-                        <button class="settings-tab" data-tab="profile">Mi perfil</button>
-                        <button class="settings-tab" data-tab="matters">Materias</button>
-                    </nav>
+                <nav class="settings-menu" role="tablist" aria-label="Secciones de configuración">
+                    <button type="button" class="settings-tab active" data-tab="study" role="tab">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"></path></svg>
+                        <span>Estudio jurídico</span>
+                    </button>
+                    <button type="button" class="settings-tab" data-tab="profile" role="tab">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg>
+                        <span>Mi perfil</span>
+                    </button>
+                    <button type="button" class="settings-tab" data-tab="matters" role="tab">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"></path></svg>
+                        <span>Materias</span>
+                    </button>
+                </nav>
 
-                    <div class="settings-panels">
-                        <section class="settings-panel active" id="studyPanel">
-                            <div class="panel-header">
-                                <div>
-                                    <p class="card-eyebrow">DATOS INSTITUCIONALES</p>
-                                    <h3>Estudio jurídico</h3>
+                <div class="settings-panels">
+                    <!-- ============ ESTUDIO JURÍDICO ============ -->
+                    <section class="settings-panel active" id="studyPanel">
+                        <form id="studyForm" class="settings-form">
+                            <div class="settings-section">
+                                <div class="section-intro">
+                                    <h3>Identidad del estudio</h3>
+                                    <p>El nombre con el que se identifica el estudio en la plataforma y en los documentos.</p>
                                 </div>
-                            </div>
-
-                            <form id="studyForm" class="settings-form">
-                                <div class="form-grid">
+                                <div class="section-fields">
                                     <div class="form-group full-width">
                                         <label for="studyName">Nombre del estudio *</label>
                                         <input type="text" id="studyName" required>
                                     </div>
+                                </div>
+                            </div>
 
+                            <div class="settings-section">
+                                <div class="section-intro">
+                                    <h3>Datos de contacto</h3>
+                                    <p>Medios por los que los clientes pueden comunicarse con el estudio.</p>
+                                </div>
+                                <div class="section-fields">
                                     <div class="form-group">
                                         <label for="studyEmail">Correo</label>
                                         <input type="email" id="studyEmail">
@@ -155,7 +171,15 @@
                                         <label for="studyAddress">Dirección</label>
                                         <input type="text" id="studyAddress">
                                     </div>
+                                </div>
+                            </div>
 
+                            <div class="settings-section">
+                                <div class="section-intro">
+                                    <h3>Preferencias</h3>
+                                    <p>Parámetros generales que usa el sistema, como la moneda de recibos y reportes.</p>
+                                </div>
+                                <div class="section-fields">
                                     <div class="form-group">
                                         <label for="currency">Moneda</label>
                                         <select id="currency">
@@ -164,95 +188,124 @@
                                         </select>
                                     </div>
                                 </div>
-
-                                <div class="form-actions">
-                                    <button type="submit" class="primary-button">Guardar configuración</button>
-                                </div>
-                            </form>
-                        </section>
-
-                        <section class="settings-panel" id="profilePanel">
-                            <div class="panel-header">
-                                <div>
-                                    <p class="card-eyebrow">CUENTA DEL ADMINISTRADOR</p>
-                                    <h3>Mi perfil</h3>
-                                </div>
                             </div>
 
-                            <form id="profileForm" class="settings-form">
-                                <div class="profile-preview">
-                                    <div class="profile-avatar" id="profileAvatar">MT</div>
+                            <div class="form-actions">
+                                <button type="submit" class="primary-button">Guardar configuración</button>
+                            </div>
+                        </form>
+                    </section>
 
-                                    <div>
-                                        <strong id="profilePreviewName">María Torres</strong>
-                                        <span>Administrador</span>
+                    <!-- ============ MI PERFIL ============ -->
+                    <section class="settings-panel" id="profilePanel">
+                        <form id="profileForm" class="settings-form profile-layout">
+                            <aside class="profile-card">
+                                <div class="profile-avatar" id="profileAvatar">MT</div>
+                                <strong id="profilePreviewName">María Torres</strong>
+                                <span class="profile-role">Administrador</span>
+
+                                <div class="profile-photo">
+                                    <label for="profilePhotoFile">Fotografía (opcional)</label>
+                                    <input type="hidden" id="profilePhoto" data-mc-photo>
+                                    <div class="mc-photo-controls" data-photo-for="profilePhoto"></div>
+                                </div>
+                            </aside>
+
+                            <div class="profile-sections">
+                                <div class="settings-section">
+                                    <div class="section-intro">
+                                        <h3>Datos personales</h3>
+                                        <p>Tu nombre y documento de identidad.</p>
+                                    </div>
+                                    <div class="section-fields">
+                                        <div class="form-group full-width">
+                                            <label for="profileName">Nombre completo *</label>
+                                            <input type="text" id="profileName" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="profileDocument">Documento</label>
+                                            <input type="text" id="profileDocument">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="profileGender">Género (opcional)</label>
+                                            <select id="profileGender"><option>No especificado</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select>
+                                        </div>
                                     </div>
                                 </div>
 
-                                <div class="form-grid">
-                                    <div class="form-group">
-                                        <label for="profileName">Nombre completo *</label>
-                                        <input type="text" id="profileName" required>
+                                <div class="settings-section">
+                                    <div class="section-intro">
+                                        <h3>Contacto</h3>
+                                        <p>Cómo comunicarse contigo y con qué correo inicias sesión.</p>
                                     </div>
+                                    <div class="section-fields">
+                                        <div class="form-group">
+                                            <label for="profileEmail">Correo *</label>
+                                            <input type="email" id="profileEmail" required>
+                                        </div>
 
-                                    <div class="form-group">
-                                        <label for="profileEmail">Correo *</label>
-                                        <input type="email" id="profileEmail" required>
+                                        <div class="form-group">
+                                            <label for="profilePhone">Teléfono</label>
+                                            <input type="text" id="profilePhone">
+                                        </div>
+
+                                        <div class="form-group full-width">
+                                            <label for="profileAddress">Dirección</label>
+                                            <input type="text" id="profileAddress">
+                                        </div>
                                     </div>
+                                </div>
 
-                                    <div class="form-group">
-                                        <label for="profilePhone">Teléfono</label>
-                                        <input type="text" id="profilePhone">
+                                <div class="settings-section">
+                                    <div class="section-intro">
+                                        <h3>Presentación</h3>
+                                        <p>Cómo se muestra tu nombre en los encabezados de la plataforma.</p>
                                     </div>
-
-                                    <div class="form-group">
-                                        <label for="profileDocument">Documento</label>
-                                        <input type="text" id="profileDocument">
-                                    </div>
-
-                                    <div class="form-group full-width">
-                                        <label for="profileAddress">Dirección</label>
-                                        <input type="text" id="profileAddress">
-                                    </div>
-
-                                    <div class="form-group full-width">
-                                        <label for="profilePhoto">URL de fotografía</label>
-                                        <input type="url" id="profilePhoto" placeholder="https://...">
+                                    <div class="section-fields">
+                                        <div class="form-group">
+                                            <label for="profileTitle">Tratamiento profesional</label>
+                                            <select id="profileTitle"><option>Sin tratamiento</option><option>Automático</option><option>Dr.</option><option>Dra.</option></select>
+                                            <small>Automático utiliza el género indicado. Puedes elegirlo manualmente.</small>
+                                        </div>
                                     </div>
                                 </div>
 
                                 <div class="form-actions">
                                     <button type="submit" class="primary-button">Guardar perfil</button>
                                 </div>
-                            </form>
-                        </section>
-
-                        <section class="settings-panel" id="mattersPanel">
-                            <div class="panel-header">
-                                <div>
-                                    <p class="card-eyebrow">CATÁLOGO JURÍDICO</p>
-                                    <h3>Materias</h3>
-                                </div>
                             </div>
+                        </form>
+                    </section>
 
+                    <!-- ============ MATERIAS ============ -->
+                    <section class="settings-panel" id="mattersPanel">
+                        <div class="settings-section matters-intro">
+                            <div class="section-intro">
+                                <h3>Catálogo de materias <span class="count-badge" id="mattersCount">0</span></h3>
+                                <p>Áreas del derecho con las que se clasifican los expedientes y practicantes.</p>
+                            </div>
                             <form id="matterForm" class="matter-form">
                                 <input type="text" id="matterName" placeholder="Nueva materia..." required>
                                 <button type="submit" class="primary-button">Agregar materia</button>
                             </form>
+                        </div>
 
-                            <div class="matters-list" id="mattersList"></div>
+                        <div class="matters-list" id="mattersList"></div>
 
-                            <div class="empty-state hidden" id="mattersEmpty">
-                                <span>◇</span>
-                                <p>No existen materias registradas.</p>
-                            </div>
-                        </section>
-                    </div>
+                        <div class="empty-state hidden" id="mattersEmpty">
+                            <span>◇</span>
+                            <p>No existen materias registradas.</p>
+                        </div>
+                    </section>
                 </div>
             </section>
         </main>
     </div>
 
+    <script src="../../js/mc-ui.js"></script>
     <script src="../../js/configuracion.js"></script>
+    <script src="../../js/mc-notificaciones.js"></script>
 </body>
 </html>

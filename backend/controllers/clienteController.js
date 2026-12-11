@@ -98,6 +98,18 @@ const obtenerDetalleCliente = async (req, res) => {
     }
 };
 
+const validarCliente = (datos) => {
+    if (typeof datos.nombreCliente !== 'string' || !datos.nombreCliente.trim()) return 'El nombre del cliente es obligatorio.';
+    const tipo = datos.tipoDocumentoIdentidad;
+    const doc = datos.numeroDocumento;
+    if (tipo && !['DNI','RUC','CE','PASAPORTE'].includes(tipo)) return 'Tipo de documento no válido.';
+    if ((tipo && !doc) || (doc && !tipo)) return 'Completa el tipo y número de documento.';
+    if (doc && (typeof doc !== 'string' || doc.length > 20)) return 'Número de documento no válido.';
+    if (tipo === 'DNI' && !/^\d{8}$/.test(doc)) return 'El DNI debe tener 8 números.';
+    if (tipo === 'RUC' && !/^\d{11}$/.test(doc)) return 'El RUC debe tener 11 números.';
+    if (datos.consentimientoContacto && !['Sí','Si','No'].includes(datos.consentimientoContacto)) return 'Consentimiento no válido.';
+    return null;
+};
 const registrarCliente = async (req, res) => {
     try {
         const {
@@ -121,6 +133,8 @@ const registrarCliente = async (req, res) => {
             });
         }
 
+        const errorValidacion = validarCliente(req.body);
+        if (errorValidacion) return res.status(400).json({ mensaje: errorValidacion });
         const cliente = await crearCliente({
             codigo,
             nombreCliente,
@@ -185,6 +199,8 @@ const editarCliente = async (req, res) => {
             });
         }
 
+        const errorValidacion = validarCliente(req.body);
+        if (errorValidacion) return res.status(400).json({ mensaje: errorValidacion });
         const cliente = await actualizarCliente(idCliente, {
             nombreCliente,
             tipoDocumentoIdentidad,

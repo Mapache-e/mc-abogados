@@ -152,7 +152,7 @@ const crearCliente = async (datos) => {
         correo || null,
         direccion || null,
         fotoUrl || null,
-        consentimientoContacto || null,
+        (consentimientoContacto === 'Sí' || consentimientoContacto === 'Si') ? 'Sí' : 'No',
         observaciones || null
     ];
 
@@ -204,7 +204,7 @@ const actualizarCliente = async (idCliente, datos) => {
         correo || null,
         direccion || null,
         fotoUrl || null,
-        consentimientoContacto || null,
+        (consentimientoContacto === 'Sí' || consentimientoContacto === 'Si') ? 'Sí' : 'No',
         observaciones || null,
         idCliente
     ];

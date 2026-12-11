@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let idPracticante = null;
 
@@ -58,6 +58,7 @@ const mostrarUsuario = usuario => {
 
     document.getElementById('userAvatar').textContent =
         iniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const mostrarMensaje = (
@@ -164,6 +165,7 @@ const cargarPracticante = async () => {
 
     document.getElementById('photo').value =
         practicante.fotoUrl || '';
+    MCUI.refrescarFoto('photo');
 
     document.getElementById('active').value =
         String(
@@ -177,6 +179,7 @@ const guardarPracticante = async event => {
     const sesion =
         obtenerSesion();
 
+    if (!sesion) return;
     const datos = {
         nombre:
             document.getElementById('name').value.trim(),
@@ -276,8 +279,12 @@ const iniciar = async () => {
             window.location.search
         );
 
-    idPracticante =
-        parametros.get('id');
+    idPracticante = parametros.get('id');
+    if (idPracticante !== null && (!/^\d+$/.test(idPracticante) || Number(idPracticante) <= 0)) {
+        mostrarMensaje('El identificador del practicante no es válido.');
+        document.getElementById('saveButton').disabled = true;
+        return;
+    }
 
     if (idPracticante) {
         document.getElementById('pageTitle').textContent =
@@ -297,9 +304,9 @@ const iniciar = async () => {
         await cargarMaterias();
         await cargarPracticante();
     } catch (error) {
-        mostrarMensaje(
-            error.message
-        );
+        mostrarMensaje(error.message);
+        document.getElementById('saveButton').disabled = true;
+        return;
     }
 
     document.getElementById('internForm').addEventListener(

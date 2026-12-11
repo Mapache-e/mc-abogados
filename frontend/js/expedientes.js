@@ -75,6 +75,7 @@ function mostrarUsuario(usuario) {
     userName.textContent = nombre;
     userRole.textContent = usuario.rol;
     userAvatar.textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 }
 
 function obtenerIniciales(nombre) {

@@ -55,7 +55,7 @@ const obtenerProximasAudiencias = async () => {
         SELECT
             au.id_audiencia,
             au.titulo,
-            au.fecha,
+            to_char(au.fecha, 'YYYY-MM-DD') AS fecha,
             au.hora_inicio,
             COALESCE(
                 au.ubicacion,

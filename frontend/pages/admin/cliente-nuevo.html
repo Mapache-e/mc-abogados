@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuevo Cliente | M&C Abogados</title>
     <link rel="stylesheet" href="../../css/cliente-formulario.css">
+    <link rel="stylesheet" href="../../css/mejoras-finales.css">
 </head>
 <body>
     <div class="app-layout">
@@ -98,8 +99,8 @@
                     <div class="user-profile">
                         <div class="user-information">
                             <strong>
-                                <span class="professional-title">Dra.</span>
-                                <span id="userName">María Torres</span>
+                                <span class="professional-title" hidden></span>
+                                <span id="userName">Usuario</span>
                             </strong>
                             <span id="userRole">ADMINISTRADOR</span>
                         </div>
@@ -144,7 +145,7 @@
 
                                 <div class="photo-information">
                                     <strong>Fotografía o logotipo</strong>
-                                    <p>Puedes registrar una dirección de imagen para identificar al cliente.</p>
+                                    <p>Selecciona una imagen de tu equipo para identificar al cliente.</p>
                                 </div>
                             </div>
 
@@ -171,8 +172,9 @@
                                 </div>
 
                                 <div class="form-group full-width">
-                                    <label for="fotoUrl">URL de fotografía o logotipo</label>
-                                    <input type="url" id="fotoUrl" placeholder="https://...">
+                                    <label for="fotoUrlFile">Fotografía (opcional)</label>
+                                    <input type="hidden" id="fotoUrl" data-mc-photo>
+                                    <div class="mc-photo-controls" data-photo-for="fotoUrl"></div>
                                 </div>
                             </div>
                         </div>
@@ -226,9 +228,8 @@
                             <div class="form-group">
                                 <label for="consentimientoContacto">Consentimiento de contacto</label>
                                 <select id="consentimientoContacto">
-                                    <option value="">No especificado</option>
-                                    <option value="Si">Sí</option>
                                     <option value="No">No</option>
+                                    <option value="Sí">Sí</option>
                                 </select>
                             </div>
 
@@ -250,6 +251,8 @@
         </main>
     </div>
 
+    <script src="../../js/mc-ui.js"></script>
     <script src="../../js/cliente-formulario.js"></script>
+    <script src="../../js/mc-notificaciones.js"></script>
 </body>
 </html>

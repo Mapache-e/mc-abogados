@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración | M&C Abogados</title>
+    <link rel="stylesheet" href="../../css/configuracion.css">
+    <link rel="stylesheet" href="../../css/mejoras-finales.css">
+</head>
+<body data-rol="Abogado">
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h1>M&amp;C</h1>
+                <span>ESTUDIO JURÍDICO</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="./dashboard.html" class="nav-item">
+                    <span class="nav-icon">⌂</span>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="./dashboard.html#tareas" class="nav-item">
+                    <span class="nav-icon">✓</span>
+                    <span>Mis tareas</span>
+                </a>
+
+                <a href="./dashboard.html#audiencias" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    <span>Mis audiencias</span>
+                </a>
+
+                <a href="./dashboard.html#expedientes" class="nav-item">
+                    <span class="nav-icon">▣</span>
+                    <span>Mis expedientes</span>
+                </a>
+
+                <a href="./configuracion.html" class="nav-item active">
+                    <span class="nav-icon">⚙</span>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button type="button" id="logoutButton" class="logout-button">
+                    <span class="nav-icon">↪</span>
+                    <span>Cerrar sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Abrir menú">☰</button>
+                    <h1 class="topbar-title">Configuración</h1>
+                </div>
+
+                <div class="topbar-center"></div>
+
+                <div class="topbar-actions">
+                    <button class="notification-button" type="button" aria-label="Notificaciones">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                            <path d="M10 21h4"></path>
+                        </svg>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="user-profile">
+                        <div class="user-information">
+                            <strong>
+                                <span class="professional-title" hidden></span>
+                                <span id="userName">Usuario</span>
+                            </strong>
+                            <span id="userRole">Abogado</span>
+                        </div>
+
+                        <div class="user-avatar" id="userAvatar">MC</div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="settings-content">
+                <div class="page-heading">
+                    <p class="section-eyebrow">MI CUENTA</p>
+                    <h2>Configuración</h2>
+                    <p>Gestiona tu perfil personal y cómo apareces en la plataforma.</p>
+                </div>
+
+                <div class="message hidden" id="message"></div>
+
+                <div class="settings-panels">
+                    <section class="settings-panel active" id="profilePanel">
+                        <form id="profileForm" class="settings-form profile-layout">
+                            <aside class="profile-card">
+                                <div class="profile-avatar" id="profileAvatar">MT</div>
+                                <strong id="profilePreviewName">María Torres</strong>
+                                <span class="profile-role" id="profileRole">Rol</span>
+
+                                <div class="profile-photo">
+                                    <label for="profilePhotoFile">Fotografía (opcional)</label>
+                                    <input type="hidden" id="profilePhoto" data-mc-photo>
+                                    <div class="mc-photo-controls" data-photo-for="profilePhoto"></div>
+                                </div>
+                            </aside>
+
+                            <div class="profile-sections">
+                                <div class="settings-section">
+                                    <div class="section-intro">
+                                        <h3>Datos personales</h3>
+                                        <p>Tu nombre y documento de identidad.</p>
+                                    </div>
+                                    <div class="section-fields">
+                                        <div class="form-group full-width">
+                                            <label for="profileName">Nombre completo *</label>
+                                            <input type="text" id="profileName" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="profileDocument">Documento</label>
+                                            <input type="text" id="profileDocument">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="profileGender">Género (opcional)</label>
+                                            <select id="profileGender"><option>No especificado</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <div class="section-intro">
+                                        <h3>Contacto</h3>
+                                        <p>Cómo comunicarse contigo y con qué correo inicias sesión.</p>
+                                    </div>
+                                    <div class="section-fields">
+                                        <div class="form-group">
+                                            <label for="profileEmail">Correo *</label>
+                                            <input type="email" id="profileEmail" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="profilePhone">Teléfono</label>
+                                            <input type="text" id="profilePhone">
+                                        </div>
+
+                                        <div class="form-group full-width">
+                                            <label for="profileAddress">Dirección</label>
+                                            <input type="text" id="profileAddress">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <div class="section-intro">
+                                        <h3>Presentación</h3>
+                                        <p>Cómo se muestra tu nombre en los encabezados de la plataforma.</p>
+                                    </div>
+                                    <div class="section-fields">
+                                        <div class="form-group">
+                                            <label for="profileTitle">Tratamiento profesional</label>
+                                            <select id="profileTitle"><option>Sin tratamiento</option><option>Automático</option><option>Dr.</option><option>Dra.</option></select>
+                                            <small>Automático utiliza el género indicado. Puedes elegirlo manualmente.</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="primary-button">Guardar perfil</button>
+                                </div>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../js/mc-ui.js"></script>
+    <script src="../../js/configuracion-personal.js"></script>
+    <script src="../../js/mc-notificaciones.js"></script>
+</body>
+</html>

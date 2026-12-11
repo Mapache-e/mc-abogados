@@ -309,7 +309,7 @@ const registrarPracticante = async (req, res) => {
             correo
         } = req.body;
 
-        if (!nombre || !correo) {
+        if (typeof nombre !== 'string' || !nombre.trim() || typeof correo !== 'string' || !correo.trim()) {
             return res.status(400).json({
                 mensaje:
                     'Nombre y correo son obligatorios.'
@@ -335,6 +335,8 @@ const registrarPracticante = async (req, res) => {
             'Error al crear practicante:',
             error
         );
+        if (error.code === '23505') return res.status(409).json({ mensaje: 'El correo o documento ya está registrado.' });
+        if (error.code === '23503') return res.status(400).json({ mensaje: 'La materia seleccionada no existe.' });
 
         res.status(500).json({
             mensaje:
@@ -360,7 +362,7 @@ const editarPracticante = async (req, res) => {
             correo
         } = req.body;
 
-        if (!nombre || !correo) {
+        if (typeof nombre !== 'string' || !nombre.trim() || typeof correo !== 'string' || !correo.trim()) {
             return res.status(400).json({
                 mensaje:
                     'Nombre y correo son obligatorios.'
@@ -394,6 +396,8 @@ const editarPracticante = async (req, res) => {
             'Error al actualizar practicante:',
             error
         );
+        if (error.code === '23505') return res.status(409).json({ mensaje: 'El correo o documento ya está registrado.' });
+        if (error.code === '23503') return res.status(400).json({ mensaje: 'La materia seleccionada no existe.' });
 
         res.status(500).json({
             mensaje:

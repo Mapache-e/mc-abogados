@@ -7,9 +7,12 @@ const buscarUsuarioPorCorreo = async (correo) => {
             u.persona_id,
             p.nombre_completo,
             p.correo,
+            p.genero,
+            p.tratamiento,
+            p.foto_url,
             u.rol,
             u.password_hash,
-            u.activo,
+            (u.activo AND p.activo) AS activo,
             u.intentos_fallidos,
             u.bloqueado_hasta
         FROM mc_abogados.usuarios u

@@ -50,13 +50,13 @@ router.delete(
 
 router.get(
     '/perfil',
-    permitirRoles('Administrador'),
+    permitirRoles('Administrador', 'Abogado', 'Practicante'),
     obtenerMiPerfil
 );
 
 router.put(
     '/perfil',
-    permitirRoles('Administrador'),
+    permitirRoles('Administrador', 'Abogado', 'Practicante'),
     guardarMiPerfil
 );
 

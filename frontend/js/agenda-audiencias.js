@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let audiencias = [];
 let audienciasFiltradas = [];
@@ -57,6 +57,7 @@ const mostrarUsuario = usuario => {
     document.getElementById('userName').textContent = nombre;
     document.getElementById('userRole').textContent = usuario.rol || 'USUARIO';
     document.getElementById('userAvatar').textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const limpiarTexto = valor => {
@@ -311,7 +312,7 @@ const renderizarDisponibilidad = () => {
         const avatar = item.fotoUrl
             ? `
                 <div class="availability-avatar">
-                    <img src="${item.fotoUrl}" alt="${item.persona}" onerror="this.style.display='none'; this.parentElement.textContent='${obtenerIniciales(item.persona)}';">
+                    <img src="${MCUI.urlFoto(item.fotoUrl)}" alt="${item.persona}" onerror="this.style.display='none'; this.parentElement.textContent='${obtenerIniciales(item.persona)}';">
                 </div>
             `
             : `

@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let clienteActual = null;
 
@@ -52,6 +52,7 @@ const mostrarUsuario = (usuario) => {
     userName.textContent = nombre;
     userRole.textContent = usuario.rol || 'USUARIO';
     userAvatar.textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const valorSeguro = (valor, alternativo = '—') => {
@@ -98,8 +99,7 @@ const mostrarInformacionCliente = (cliente) => {
     document.getElementById('clientName').textContent =
         valorSeguro(cliente.nombre, 'Cliente');
 
-    document.getElementById('clientAvatar').textContent =
-        obtenerIniciales(cliente.nombre);
+    MCUI.avatar(document.getElementById('clientAvatar'), cliente.fotoUrl, obtenerIniciales(cliente.nombre));
 
     document.getElementById('clientCode').textContent =
         valorSeguro(cliente.codigo);

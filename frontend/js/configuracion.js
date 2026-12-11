@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let materias = [];
 
@@ -73,6 +73,7 @@ const mostrarUsuario = usuario => {
     document.getElementById('userAvatar')
         .textContent =
         obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const mostrarMensaje = (
@@ -212,6 +213,11 @@ const cargarPerfil = async () => {
 
         document.getElementById('profilePhoto').value =
             perfil.fotoUrl || '';
+        document.getElementById('profileGender').value = perfil.genero || 'No especificado';
+        document.getElementById('profileTitle').value = perfil.tratamiento || 'Sin tratamiento';
+        MCUI.refrescarFoto('profilePhoto');
+        MCUI.actualizarSesion(perfil);
+        mostrarUsuario({...sesion.usuario, ...perfil});
 
         document.getElementById('profilePreviewName')
             .textContent =
@@ -220,6 +226,7 @@ const cargarPerfil = async () => {
         document.getElementById('profileAvatar')
             .textContent =
             obtenerIniciales(perfil.nombre);
+        MCUI.perfilPreview(perfil);
     } catch (error) {
         mostrarMensaje(
             error.message,
@@ -331,7 +338,9 @@ const guardarPerfil = async event => {
                             document.getElementById('profileAddress').value.trim(),
 
                         fotoUrl:
-                            document.getElementById('profilePhoto').value.trim()
+                            document.getElementById('profilePhoto').value.trim(),
+                        genero: document.getElementById('profileGender').value,
+                        tratamiento: document.getElementById('profileTitle').value
                     })
                 }
             );
@@ -352,7 +361,10 @@ const guardarPerfil = async event => {
             nombreCompleto:
                 datos.perfil.nombre,
             correo:
-                datos.perfil.correo
+                datos.perfil.correo,
+            genero: datos.perfil.genero,
+            tratamiento: datos.perfil.tratamiento,
+            fotoUrl: datos.perfil.fotoUrl
         };
 
         if (
@@ -386,6 +398,7 @@ const guardarPerfil = async event => {
             obtenerIniciales(
                 datos.perfil.nombre
             );
+        MCUI.perfilPreview(datos.perfil);
 
         mostrarMensaje(
             datos.mensaje
@@ -400,6 +413,9 @@ const guardarPerfil = async event => {
 };
 
 const renderizarMaterias = () => {
+    const contador = document.getElementById('mattersCount');
+    if (contador) contador.textContent = materias.length;
+
     const lista =
         document.getElementById('mattersList');
 

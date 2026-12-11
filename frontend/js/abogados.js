@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let abogados = [];
 let abogadosFiltrados = [];
@@ -77,6 +77,7 @@ const mostrarUsuario = usuario => {
     document.getElementById('userName').textContent = nombre;
     document.getElementById('userRole').textContent = usuario.rol || 'USUARIO';
     document.getElementById('userAvatar').textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const calcularCarga = expedientesActivos => {
@@ -116,22 +117,9 @@ const calcularCarga = expedientesActivos => {
     };
 };
 
-const crearImagenAbogado = abogado => {
-    if (abogado.fotoUrl) {
-        return `
-            <div class="lawyer-photo">
-                <img src="${abogado.fotoUrl}" alt="${valorSeguro(abogado.nombre, 'Abogado')}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <span style="display:none;">${obtenerIniciales(abogado.nombre)}</span>
-            </div>
-        `;
-    }
-
-    return `
-        <div class="lawyer-photo">
-            <span>${obtenerIniciales(abogado.nombre)}</span>
-        </div>
-    `;
-};
+const crearImagenAbogado = abogado => `
+    <div class="lawyer-photo">${MCUI.avatarHTML(abogado.fotoUrl, obtenerIniciales(abogado.nombre))}</div>
+`;
 
 const crearTarjetaAbogado = abogado => {
     const expedientesActivos = Number(abogado.expedientesActivos || 0);

@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let idAbogado = null;
 
@@ -55,6 +55,7 @@ const mostrarUsuario = usuario => {
 
     document.getElementById('userAvatar').textContent =
         iniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const mostrarMensaje = (
@@ -154,6 +155,7 @@ const cargarAbogado = async () => {
 
     document.getElementById('photo').value =
         abogado.fotoUrl || '';
+    MCUI.refrescarFoto('photo');
 
     document.getElementById('active').value =
         String(abogado.activo !== false);

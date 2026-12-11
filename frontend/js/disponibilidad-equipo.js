@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let disponibilidad = [];
 let disponibilidadFiltrada = [];
@@ -78,6 +78,7 @@ const mostrarUsuario = usuario => {
 
     document.getElementById('userAvatar').textContent =
         obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const actualizarResumen = () => {

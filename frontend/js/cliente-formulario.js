@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let modoEdicion = false;
 let idCliente = null;
@@ -68,6 +68,7 @@ const mostrarUsuario = (usuario) => {
     document.getElementById('userName').textContent = nombre;
     document.getElementById('userRole').textContent = usuario.rol || 'USUARIO';
     document.getElementById('userAvatar').textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const generarCodigoCliente = () => {
@@ -104,7 +105,7 @@ const actualizarVistaPrevia = () => {
 
     photoInitials.textContent = obtenerIniciales(nombre || 'MC');
 
-    const url = fotoUrl.value.trim();
+    const url = MCUI.urlFoto(fotoUrl.value.trim());
 
     if (!url) {
         photoImage.classList.add('hidden');
@@ -112,8 +113,6 @@ const actualizarVistaPrevia = () => {
         photoImage.removeAttribute('src');
         return;
     }
-
-    photoImage.src = url;
 
     photoImage.onload = () => {
         photoInitials.classList.add('hidden');
@@ -124,6 +123,7 @@ const actualizarVistaPrevia = () => {
         photoImage.classList.add('hidden');
         photoInitials.classList.remove('hidden');
     };
+    photoImage.src = url;
 };
 
 const configurarModoEdicion = () => {
@@ -140,10 +140,14 @@ const configurarModoEdicion = () => {
     if (!Number.isInteger(idCliente) || idCliente <= 0) {
         modoEdicion = false;
         idCliente = null;
+        mostrarMensaje('El identificador del cliente no es válido.');
+        saveButton.disabled = true;
         return;
     }
 
     modoEdicion = true;
+    tipoDocumento.required = false;
+    numeroDocumento.required = false;
 
     document.title = 'Editar Cliente | M&C Abogados';
     document.getElementById('breadcrumbCurrent').textContent = 'Editar cliente';
@@ -184,12 +188,13 @@ const cargarCliente = async (sesion) => {
         numeroDocumento.value = clienteActual.numeroDocumento || '';
         nombreCliente.value = clienteActual.nombre || '';
         fotoUrl.value = clienteActual.fotoUrl || '';
+        MCUI.refrescarFoto('fotoUrl');
         telefono.value = clienteActual.telefono || '';
         correo.value = clienteActual.correo || '';
         contactoPrincipal.value = clienteActual.contactoPrincipal || '';
         representanteLegal.value = clienteActual.representanteLegal || '';
         direccion.value = clienteActual.direccion || '';
-        consentimientoContacto.value = clienteActual.consentimientoContacto || '';
+        consentimientoContacto.value = clienteActual.consentimientoContacto === 'Sí' ? 'Sí' : 'No';
         observaciones.value = clienteActual.observaciones || '';
 
         actualizarVistaPrevia();
@@ -200,7 +205,7 @@ const cargarCliente = async (sesion) => {
             error.message || 'No se pudo cargar el cliente.'
         );
     } finally {
-        saveButton.disabled = false;
+        saveButton.disabled = !clienteActual;
         saveButtonText.textContent = 'Guardar cambios';
     }
 };
@@ -210,13 +215,13 @@ const validarFormulario = () => {
     const documento = numeroDocumento.value.trim();
     const tipo = tipoDocumento.value;
 
-    if (!tipo) {
+    if (!tipo && (!modoEdicion || documento)) {
         mostrarMensaje('Selecciona el tipo de documento.');
         tipoDocumento.focus();
         return false;
     }
 
-    if (!documento) {
+    if (!documento && (!modoEdicion || tipo)) {
         mostrarMensaje('Ingresa el número de documento.');
         numeroDocumento.focus();
         return false;
@@ -254,7 +259,7 @@ const obtenerDatosFormulario = () => {
         correo: correo.value.trim() || null,
         direccion: direccion.value.trim() || null,
         fotoUrl: fotoUrl.value.trim() || null,
-        consentimientoContacto: consentimientoContacto.value || null,
+        consentimientoContacto: consentimientoContacto.value || 'No',
         observaciones: observaciones.value.trim() || null
     };
 };

@@ -13,11 +13,13 @@ const reciboRoutes = require('./routes/reciboRoutes');
 const practicanteRoutes = require('./routes/practicanteRoutes');
 const configuracionRoutes = require('./routes/configuracionRoutes');
 const disponibilidadRoutes = require('./routes/disponibilidadRoutes');
+const notificacionRoutes = require('./routes/notificacionRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: '2mb' }));
+app.use('/api', require('./middlewares/validarFoto'));
 app.use(express.urlencoded({ extended: true }));
 
 // Archivos del frontend
@@ -36,6 +38,7 @@ app.use('/api/recibos', reciboRoutes);
 app.use('/api/practicantes', practicanteRoutes);
 app.use('/api/configuracion', configuracionRoutes);
 app.use('/api/disponibilidad', disponibilidadRoutes);
+app.use('/api/notificaciones', notificacionRoutes);
 
 
 // Estado del servidor y PostgreSQL
@@ -62,6 +65,17 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/index.html'));
 });
 
-app.listen(PORT, () => {
-    console.log(`Servidor M&C Abogados ejecutandose en http://localhost:${PORT}`);
+app.use('/api', (req, res) => res.status(404).json({ mensaje: 'Ruta API no encontrada.' }));
+app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    if (err.type === 'entity.too.large') return res.status(413).json({ mensaje: 'La imagen o solicitud supera el tamaño permitido.' });
+    if (err.type === 'entity.parse.failed') return res.status(400).json({ mensaje: 'Solicitud JSON inválida.' });
+    console.error(err.message);
+    res.status(500).json({ mensaje: 'Error interno del servidor.' });
 });
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servidor M&C Abogados ejecutandose en http://localhost:${PORT}`);
+    });
+}
+module.exports = app;

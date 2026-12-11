@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let practicantes = [];
 let practicantesFiltrados = [];
@@ -70,6 +70,7 @@ const mostrarUsuario = usuario => {
     document.getElementById('userName').textContent = nombre;
     document.getElementById('userRole').textContent = usuario.rol || 'USUARIO';
     document.getElementById('userAvatar').textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const actualizarResumen = () => {
@@ -109,21 +110,9 @@ const cargarMaterias = () => {
     });
 };
 
-const crearAvatar = practicante => {
-    if (practicante.fotoUrl) {
-        return `
-            <div class="practicante-avatar">
-                <img src="${practicante.fotoUrl}" alt="${practicante.nombre}" onerror="this.style.display='none'; this.parentElement.textContent='${obtenerIniciales(practicante.nombre)}';">
-            </div>
-        `;
-    }
-
-    return `
-        <div class="practicante-avatar">
-            ${obtenerIniciales(practicante.nombre)}
-        </div>
-    `;
-};
+const crearAvatar = practicante => `
+    <div class="practicante-avatar">${MCUI.avatarHTML(practicante.fotoUrl, obtenerIniciales(practicante.nombre))}</div>
+`;
 
 const crearTarjeta = practicante => {
     return `

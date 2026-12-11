@@ -259,9 +259,8 @@ const borrarMateria = async (req, res) => {
 const obtenerMiPerfil = async (req, res) => {
     try {
         const idPersona =
-            req.usuario.id ||
-            req.usuario.idPersona ||
-            req.usuario.id_persona;
+            req.usuario.personaId;
+        if (!Number.isInteger(idPersona) || idPersona <= 0) return res.status(401).json({ mensaje: 'Vuelve a iniciar sesión.' });
 
         const perfil =
             await obtenerPerfilAdministrador(
@@ -288,6 +287,8 @@ const obtenerMiPerfil = async (req, res) => {
                     perfil.direccion,
                 fotoUrl:
                     perfil.foto_url,
+                genero: perfil.genero,
+                tratamiento: perfil.tratamiento,
                 activo:
                     perfil.activo
             }
@@ -308,22 +309,26 @@ const obtenerMiPerfil = async (req, res) => {
 const guardarMiPerfil = async (req, res) => {
     try {
         const idPersona =
-            req.usuario.id ||
-            req.usuario.idPersona ||
-            req.usuario.id_persona;
+            req.usuario.personaId;
+        if (!Number.isInteger(idPersona) || idPersona <= 0) return res.status(401).json({ mensaje: 'Vuelve a iniciar sesión.' });
 
         const {
             nombre,
             correo
         } = req.body;
 
-        if (!nombre || !correo) {
+        if (typeof nombre !== 'string' || !nombre.trim() || typeof correo !== 'string' || !correo.trim()) {
             return res.status(400).json({
                 mensaje:
                     'Nombre y correo son obligatorios.'
             });
         }
 
+        const { genero, tratamiento } = req.body;
+        if ((genero !== undefined && !['No especificado','Masculino','Femenino','Otro'].includes(genero)) ||
+            (tratamiento !== undefined && !['Sin tratamiento','Automático','Dr.','Dra.'].includes(tratamiento))) {
+            return res.status(400).json({ mensaje: 'Género o tratamiento no válido.' });
+        }
         const perfil =
             await actualizarPerfilAdministrador(
                 idPersona,
@@ -356,7 +361,9 @@ const guardarMiPerfil = async (req, res) => {
                 direccion:
                     perfil.direccion,
                 fotoUrl:
-                    perfil.foto_url
+                    perfil.foto_url,
+                genero: perfil.genero,
+                tratamiento: perfil.tratamiento
             }
         });
     } catch (error) {
@@ -364,6 +371,7 @@ const guardarMiPerfil = async (req, res) => {
             'Error al actualizar perfil:',
             error
         );
+        if (error.code === '23505') return res.status(409).json({ mensaje: 'El correo o documento ya pertenece a otra persona.' });
 
         res.status(500).json({
             mensaje:

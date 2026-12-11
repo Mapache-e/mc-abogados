@@ -175,6 +175,8 @@ const obtenerPerfilAdministrador = async idPersona => {
             numero_documento,
             direccion,
             foto_url,
+            genero,
+            tratamiento,
             activo
         FROM mc_abogados.personas
         WHERE id_persona = $1
@@ -199,7 +201,9 @@ const actualizarPerfilAdministrador = async (
         telefono,
         numeroDocumento,
         direccion,
-        fotoUrl
+        fotoUrl,
+        genero,
+        tratamiento
     } = datos;
 
     const consulta = `
@@ -211,6 +215,8 @@ const actualizarPerfilAdministrador = async (
             numero_documento = $4,
             direccion = $5,
             foto_url = $6,
+            genero = COALESCE($8, genero),
+            tratamiento = COALESCE($9, tratamiento),
             actualizado_en = CURRENT_TIMESTAMP
         WHERE id_persona = $7
         RETURNING
@@ -222,19 +228,23 @@ const actualizarPerfilAdministrador = async (
             numero_documento,
             direccion,
             foto_url,
+            genero,
+            tratamiento,
             activo;
     `;
 
     const resultado = await pool.query(
         consulta,
         [
-            nombre,
-            correo,
+            nombre.trim(),
+            correo.trim(),
             telefono || null,
             numeroDocumento || null,
             direccion || null,
             fotoUrl || null,
-            idPersona
+            idPersona,
+            genero ?? null,
+            tratamiento ?? null
         ]
     );
 

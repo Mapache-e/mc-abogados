@@ -1,0 +1,121 @@
+/* Panel personal (Abogado y Practicante). Reutiliza las variables y componentes de dashboard.css */
+
+html { scroll-behavior: smooth; }
+
+.dp-section { scroll-margin-top: calc(var(--topbar-height) + 16px); }
+
+.dashboard-card.dp-card { min-height: 0; }
+.dp-wide { margin-top: 20px; }
+
+.kpi-card.kpi-alert .kpi-value { color: #a64b4b; }
+
+/* ----- Listas ----- */
+.dp-list { padding: 4px 20px; }
+
+.dp-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+.dp-row:last-child { border-bottom: 0; }
+.dp-row[hidden] { display: none; }
+
+.dp-main h4 {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.dp-main p {
+    margin-top: 3px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dp-due {
+    min-width: 92px;
+    color: var(--text-soft);
+    font-size: 12px;
+    text-align: right;
+    white-space: nowrap;
+}
+.dp-due.vencida { color: #a64b4b; font-weight: 600; }
+.dp-due.pronto { color: var(--gold); font-weight: 600; }
+
+/* ----- Insignias ----- */
+.dp-badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: #f3eee6;
+    color: #8a6a3a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.dp-badge.critica,
+.dp-badge.alta { background: #f8e9e9; color: #a64b4b; }
+.dp-badge.media { background: #f3eee6; color: #8a6a3a; }
+.dp-badge.baja { background: #e8f2ee; color: var(--green); }
+.dp-badge.estado { background: #eef1f6; color: var(--navy); }
+
+/* ----- Estados vacíos o de error ----- */
+.dp-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+    padding: 20px;
+    color: #a2a6ad;
+    font-size: 13px;
+    text-align: center;
+}
+.dp-empty span { margin-bottom: 8px; color: var(--gold-light); font-size: 26px; }
+.dp-empty.error span { color: #a64b4b; }
+
+/* ----- Tabla de expedientes ----- */
+.dp-table-wrap { overflow-x: auto; }
+
+.dp-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+.dp-table th {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border);
+    background: #fbfaf7;
+    color: var(--text-soft);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-align: left;
+    text-transform: uppercase;
+}
+.dp-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    vertical-align: middle;
+}
+.dp-table tr:last-child td { border-bottom: 0; }
+.dp-table tbody tr:hover { background: #fdfcf9; }
+.dp-table tr[hidden] { display: none; }
+.dp-table .codigo { color: var(--navy); font-weight: 600; white-space: nowrap; }
+.dp-table small { display: block; margin-top: 2px; color: var(--text-soft); font-size: 11px; }
+
+.dp-nomatch { padding: 24px; color: var(--text-soft); font-size: 13px; text-align: center; }
+.dp-nomatch[hidden] { display: none; }
+
+@media (max-width: 600px) {
+    .dp-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .dp-row .dp-due { grid-column: 1 / -1; text-align: left; }
+}

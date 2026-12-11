@@ -25,6 +25,7 @@ if (!rolesPermitidos.includes(rol)) {
 }
         const usuario = await buscarUsuarioPorCorreo(correo);
 
+        if (!usuario) return res.status(401).json({ mensaje: 'Credenciales incorrectas' });
         if (usuario.rol !== rol) {
     return res.status(403).json({
         mensaje: 'El rol seleccionado no corresponde a esta cuenta'
@@ -76,7 +77,10 @@ return res.status(200).json({
         id: usuario.id_usuario,
         nombre: usuario.nombre_completo,
         correo: usuario.correo,
-        rol: usuario.rol
+        rol: usuario.rol,
+        genero: usuario.genero,
+        tratamiento: usuario.tratamiento,
+        fotoUrl: usuario.foto_url
     }
 });
 

@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let expedienteActual = null;
 
@@ -100,6 +100,7 @@ const mostrarUsuario = usuario => {
     document.getElementById('userName').textContent = nombre;
     document.getElementById('userRole').textContent = rol;
     document.getElementById('userAvatar').textContent = obtenerIniciales(nombre, 'MT');
+    MCUI.encabezado(usuario);
 };
 
 const aplicarEstadoExpediente = estado => {

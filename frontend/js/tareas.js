@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 let tareas = [];
 let tareasFiltradas = [];
@@ -73,6 +73,7 @@ const mostrarUsuario = usuario => {
     document.getElementById('userName').textContent = nombre;
     document.getElementById('userRole').textContent = usuario.rol || 'USUARIO';
     document.getElementById('userAvatar').textContent = obtenerIniciales(nombre);
+    MCUI.encabezado(usuario);
 };
 
 const obtenerFecha = fecha => {
@@ -154,7 +155,7 @@ const crearAvatarResponsable = responsable => {
         return `
             <div class="assignee-avatar">
                 <img
-                    src="${responsable.fotoUrl}"
+                    src="${MCUI.urlFoto(responsable.fotoUrl)}"
                     alt="${valorSeguro(responsable.nombre, 'Responsable')}"
                     onerror="this.style.display='none'; this.parentElement.textContent='${obtenerIniciales(responsable.nombre)}';"
                 >
